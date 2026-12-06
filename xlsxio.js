@@ -58,7 +58,7 @@ async function readXlsx(buf, fileName) {
   wb.warnings = [];
   const warn = m => { if (!wb.warnings.includes(m)) wb.warnings.push(m); };
   const names = Object.keys(zip.files);
-  if (names.some(n => /^xl\/pivotTables\//.test(n))) warn('피벗 테이블은 지원하지 않아 저장 시 사라집니다. (값은 셀에 남습니다)');
+  if (names.some(n => /^xl\/pivotTables\//.test(n))) warn('기존 피벗 테이블 기능은 유지되지 않고 결과 값만 남습니다. (삽입 > 피벗 테이블로 새로 만들 수 있습니다)');
   if (names.some(n => /vbaProject/.test(n))) warn('매크로(VBA)는 지원하지 않아 저장 시 제거됩니다.');
   if (names.some(n => /^xl\/slicers\//.test(n))) warn('슬라이서는 지원하지 않아 저장 시 사라집니다.');
   if (names.some(n => /^xl\/externalLinks\//.test(n))) warn('외부 통합 문서 연결은 지원하지 않습니다. (저장된 값만 유지)');
