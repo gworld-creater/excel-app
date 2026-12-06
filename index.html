@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#217346">
+<title>엑셀 도우미</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="titlebar">
+    <div id="qa">
+      <button id="qa-save" title="저장 (Ctrl+S)">💾</button>
+      <button id="qa-undo" title="실행 취소 (Ctrl+Z)">↶</button>
+      <button id="qa-redo" title="다시 실행 (Ctrl+Y)">↷</button>
+    </div>
+    <div id="doctitle">새 통합 문서</div>
+    <div id="titleright"><span id="saveinfo"></span></div>
+  </div>
+  <div id="tabs"></div>
+  <div id="ribbon"></div>
+  <div id="fbar">
+    <input id="namebox" spellcheck="false" autocomplete="off" title="이름 상자">
+    <button id="fx-btn" title="함수 삽입">fx</button>
+    <div id="fx-wrap"><textarea id="fx" rows="1" spellcheck="false" autocomplete="off"></textarea></div>
+    <button id="fx-expand" title="수식 입력줄 확장">⌄</button>
+  </div>
+  <div id="gridwrap">
+    <canvas id="cv"></canvas>
+    <div id="ov"></div>
+    <div id="scroller"><div id="spacer"></div></div>
+    <textarea id="editor" spellcheck="false" autocomplete="off"></textarea>
+    <div id="fnhint"></div>
+    <div id="fnlist"></div>
+    <div id="tip"></div>
+    <div id="dvbtn">▾</div>
+    <div id="welcome">
+      <div class="wbox">
+        <h2>엑셀 도우미</h2>
+        <p>.xlsx / .xls / .csv 파일을 열어 편집하고 .xlsx 로 저장합니다.</p>
+        <p><button class="wbtn" id="w-open">파일 열기</button> <button class="wbtn" id="w-new">새 통합 문서</button></p>
+        <p class="hint">파일을 이 창에 끌어다 놓아도 열립니다.</p>
+      </div>
+    </div>
+  </div>
+  <div id="sheetbar">
+    <div id="sh-nav"><button id="sh-prev">◀</button><button id="sh-next">▶</button></div>
+    <div id="sheettabs"></div>
+    <button id="sh-add" title="시트 추가">＋</button>
+  </div>
+  <div id="status">
+    <span id="st-msg">준비</span>
+    <span id="st-sum"></span>
+    <span class="grow"></span>
+    <span id="st-zoomval">100%</span>
+    <button id="zoom-out">−</button><input id="zoom" type="range" min="25" max="300" step="5" value="100"><button id="zoom-in">＋</button>
+  </div>
+</div>
+<div id="dlg-root"></div>
+<div id="menu-root"></div>
+<div id="toast"></div>
+<input type="file" id="fileIn" accept=".xlsx,.xlsm,.xls,.csv,.tsv,.txt" hidden>
+<input type="file" id="imgIn" accept="image/*" hidden>
+<script src="lib/jszip.min.js"></script>
+<script src="numfmt.js"></script>
+<script src="formula.js"></script>
+<script src="funcs.js"></script>
+<script src="model.js"></script>
+<script src="xlsxio.js"></script>
+<script src="ops.js"></script>
+<script src="xlsbiff.js"></script>
+<script src="chart.js"></script>
+<script src="grid.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+<script src="cmds.js"></script>
+<script src="dlgs.js"></script>
+<script src="ribbon.js"></script>
+<script src="main.js"></script>
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
